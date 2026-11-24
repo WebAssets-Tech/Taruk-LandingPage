@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 45" width="200" height="45">
+  <!-- Four Seasons Logo -->
+  <g fill="#1a202c">
+    <!-- Tree emblem -->
+    <path d="M18 10 C14 14 14 20 18 24 C14 26 14 30 18 34 L18 36 L16 36 L20 36 L18 36 Z" stroke="#1a202c" stroke-width="1.5" fill="none"/>
+    <text x="36" y="24" font-family="'Cinzel', 'Times New Roman', serif" font-size="13" font-weight="700" letter-spacing="2" fill="#1a202c">FOUR SEASONS</text>
+    <text x="37" y="34" font-family="'Cinzel', 'Times New Roman', serif" font-size="9" font-weight="500" letter-spacing="3" fill="#64748b">HOTELS &amp; RESORTS</text>
+  </g>
+</svg>

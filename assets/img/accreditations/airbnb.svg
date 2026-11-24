@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 170 45" width="170" height="45">
+  <!-- Airbnb Logo -->
+  <g fill="#FF5A5F">
+    <path d="M18 5 C11 5 6 12 6 20 C6 28 15 36 18 39 C21 36 30 28 30 20 C30 12 25 5 18 5 Z M18 24 C15 24 13 22 13 19 C13 16 15 14 18 14 C21 14 23 16 23 19 C23 22 21 24 18 24 Z" fill="#FF5A5F"/>
+    <text x="38" y="29" font-family="'Segoe UI', Roboto, sans-serif" font-size="24" font-weight="800" fill="#FF5A5F">airbnb</text>
+  </g>
+</svg>

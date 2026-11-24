@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 190 45" width="190" height="45">
+  <!-- Skyscanner Logo -->
+  <g fill="#0770E3">
+    <!-- Sun & Cloud Arc -->
+    <path d="M12 28 A12 12 0 0 1 32 28 Z" fill="#FF7B59"/>
+    <circle cx="22" cy="18" r="4" fill="#FF7B59"/>
+    <text x="38" y="27" font-family="'Segoe UI', Roboto, sans-serif" font-size="20" font-weight="800" fill="#02122c">skyscanner</text>
+  </g>
+</svg>

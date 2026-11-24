@@ -1,0 +1,376 @@
+/* ===================================================================
+ * Magnific Popup CSS v1.1.0 (with Luxury Kashmir / Taruk Styling)
+ * =================================================================== */
+.mfp-bg {
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 10420;
+  overflow: hidden;
+  position: fixed;
+  background: rgba(10, 17, 28, 0.96);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+.mfp-wrap {
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 10430;
+  position: fixed;
+  outline: none !important;
+  -webkit-backface-visibility: hidden;
+}
+
+.mfp-container {
+  text-align: center;
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  left: 0;
+  top: 0;
+  padding: 0 16px;
+  box-sizing: border-box;
+}
+
+.mfp-container:before {
+  content: '';
+  display: inline-block;
+  height: 100%;
+  vertical-align: middle;
+}
+
+.mfp-align-top .mfp-container:before {
+  display: none;
+}
+
+.mfp-content {
+  position: relative;
+  display: inline-block;
+  vertical-align: middle;
+  margin: 0 auto;
+  text-align: left;
+  z-index: 10450;
+  max-width: 100%;
+}
+
+.mfp-ajax-holder .mfp-content,
+.mfp-inline-holder .mfp-content {
+  width: 100%;
+  cursor: auto;
+}
+
+.mfp-ajax-cur {
+  cursor: progress;
+}
+
+.mfp-zoom-out-cur,
+.mfp-zoom-out-cur .mfp-image-holder .mfp-close {
+  cursor: -moz-zoom-out;
+  cursor: -webkit-zoom-out;
+  cursor: zoom-out;
+}
+
+.mfp-zoom {
+  cursor: pointer;
+  cursor: -webkit-zoom-in;
+  cursor: -moz-zoom-in;
+  cursor: zoom-in;
+}
+
+.mfp-auto-cursor .mfp-content {
+  cursor: auto;
+}
+
+.mfp-close,
+.mfp-arrow,
+.mfp-preloader,
+.mfp-counter {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  user-select: none;
+}
+
+.mfp-loading.mfp-figure {
+  display: none;
+}
+
+.mfp-hide {
+  display: none !important;
+}
+
+.mfp-preloader {
+  color: #E29D52;
+  position: absolute;
+  top: 50%;
+  width: auto;
+  text-align: center;
+  margin-top: -0.8em;
+  left: 8px;
+  right: 8px;
+  z-index: 10440;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 0.5px;
+}
+
+.mfp-preloader a {
+  color: #E29D52;
+}
+
+.mfp-preloader a:hover {
+  color: #FFFFFF;
+}
+
+.mfp-s-ready .mfp-preloader {
+  display: none !important;
+}
+
+.mfp-s-error .mfp-content {
+  display: none;
+}
+
+button.mfp-close,
+button.mfp-arrow {
+  overflow: visible;
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  -webkit-appearance: none;
+  display: block;
+  outline: none;
+  padding: 0;
+  z-index: 10460;
+  box-shadow: none;
+  touch-action: manipulation;
+}
+
+button::-moz-focus-inner {
+  padding: 0;
+  border: 0;
+}
+
+/* Luxury Close Button */
+.mfp-close {
+  width: 44px;
+  height: 44px;
+  line-height: 44px;
+  position: fixed;
+  right: 18px;
+  top: 18px;
+  text-decoration: none;
+  text-align: center;
+  opacity: 0.9;
+  color: #FFFFFF;
+  font-style: normal;
+  font-size: 30px;
+  font-family: Arial, sans-serif;
+  background: rgba(15, 23, 42, 0.8) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  border-radius: 50%;
+  transition: all 0.25s ease;
+  cursor: pointer;
+  z-index: 10480;
+}
+
+.mfp-close:hover,
+.mfp-close:focus {
+  opacity: 1;
+  background: #E29D52 !important;
+  color: #0F172A !important;
+  border-color: #E29D52 !important;
+  transform: rotate(90deg);
+}
+
+/* Counter */
+.mfp-counter {
+  position: absolute;
+  top: 0;
+  right: 0;
+  color: #E29D52;
+  font-size: 13px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 700;
+  line-height: 20px;
+  white-space: nowrap;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+}
+
+/* Navigation Arrows */
+.mfp-arrow {
+  position: absolute;
+  opacity: 0.85;
+  margin: 0;
+  top: 50%;
+  margin-top: -28px;
+  padding: 0;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: rgba(15, 23, 42, 0.8) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  -webkit-tap-highlight-color: transparent;
+  transition: all 0.25s ease;
+}
+
+.mfp-arrow:hover,
+.mfp-arrow:focus {
+  opacity: 1;
+  background: #E29D52 !important;
+  border-color: #E29D52 !important;
+  transform: scale(1.08);
+}
+
+.mfp-arrow:before,
+.mfp-arrow:after {
+  content: '';
+  display: block;
+  width: 0;
+  height: 0;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  margin-top: -10px;
+  border: solid transparent;
+}
+
+.mfp-arrow-left {
+  left: 20px;
+}
+
+.mfp-arrow-left:after {
+  border-right-color: #FFFFFF;
+  border-width: 10px 14px 10px 0;
+  margin-left: -7px;
+}
+
+.mfp-arrow-left:hover:after {
+  border-right-color: #0F172A;
+}
+
+.mfp-arrow-right {
+  right: 20px;
+}
+
+.mfp-arrow-right:after {
+  border-left-color: #FFFFFF;
+  border-width: 10px 0 10px 14px;
+  margin-left: -5px;
+}
+
+.mfp-arrow-right:hover:after {
+  border-left-color: #0F172A;
+}
+
+/* Image content styles */
+img.mfp-img {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  display: block;
+  line-height: 0;
+  box-sizing: border-box;
+  padding: 44px 0 44px;
+  margin: 0 auto;
+  border-radius: 12px;
+  box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.8);
+}
+
+/* The figure & caption */
+.mfp-figure {
+  line-height: 0;
+  position: relative;
+}
+
+.mfp-figure figure {
+  margin: 0;
+}
+
+.mfp-bottom-bar {
+  margin-top: -36px;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  cursor: auto;
+}
+
+.mfp-title {
+  text-align: left;
+  line-height: 20px;
+  color: #FFFFFF;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  word-wrap: break-word;
+  padding-right: 60px;
+  letter-spacing: 0.2px;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+}
+
+.mfp-image-holder .mfp-content {
+  max-width: 100%;
+}
+
+.mfp-gallery .mfp-image-holder .mfp-figure {
+  cursor: pointer;
+}
+
+/* Smooth Fade & Zoom Transition */
+.mfp-fade.mfp-bg {
+  opacity: 0;
+  transition: all 0.25s ease-out;
+}
+.mfp-fade.mfp-bg.mfp-ready {
+  opacity: 0.96;
+}
+.mfp-fade.mfp-bg.mfp-removing {
+  opacity: 0;
+}
+
+.mfp-fade.mfp-wrap .mfp-content {
+  opacity: 0;
+  transform: scale(0.95);
+  transition: all 0.25s ease-out;
+}
+.mfp-fade.mfp-wrap.mfp-ready .mfp-content {
+  opacity: 1;
+  transform: scale(1);
+}
+.mfp-fade.mfp-wrap.mfp-removing .mfp-content {
+  opacity: 0;
+  transform: scale(0.95);
+}
+
+@media screen and (max-width: 800px) {
+  .mfp-arrow {
+    width: 42px;
+    height: 42px;
+    margin-top: -21px;
+  }
+  .mfp-arrow-left {
+    left: 8px;
+  }
+  .mfp-arrow-right {
+    right: 8px;
+  }
+  .mfp-close {
+    top: 12px;
+    right: 12px;
+    width: 38px;
+    height: 38px;
+    line-height: 38px;
+    font-size: 26px;
+  }
+  .mfp-title {
+    font-size: 13px;
+    padding-right: 50px;
+  }
+  .mfp-counter {
+    font-size: 12px;
+  }
+}

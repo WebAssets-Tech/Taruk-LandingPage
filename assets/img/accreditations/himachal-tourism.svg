@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 65" width="160" height="65">
+  <!-- Himachal Pradesh Tourism Logo -->
+  <g fill="#015C2F">
+    <!-- Emblem: Mountain Peak with Cottage and Pine Trees -->
+    <g transform="translate(80, 22)">
+      <!-- Mountain Peak Outline -->
+      <polygon points="0,-16 -18,12 18,12" fill="none" stroke="#015C2F" stroke-width="1.8"/>
+      <!-- Small Cottage Roof -->
+      <polygon points="0,-7 -9,6 9,6" fill="none" stroke="#015C2F" stroke-width="1.4"/>
+      <!-- Pine Trees on Flanks -->
+      <path d="M -12,4 L -15,10 L -9,10 Z" fill="#015C2F"/>
+      <path d="M 12,4 L 9,10 L 15,10 Z" fill="#015C2F"/>
+      <!-- Sun Arc above Peak -->
+      <circle cx="16" cy="-14" r="3.5" fill="none" stroke="#015C2F" stroke-width="1.2"/>
+    </g>
+
+    <!-- Wordmark: HIMACHAL TOURISM -->
+    <text x="80" y="47" font-family="'Segoe UI', Roboto, 'Arial Black', sans-serif" font-size="9.5" font-weight="900" fill="#015C2F" text-anchor="middle" letter-spacing="1.5">HIMACHAL</text>
+    <text x="80" y="58" font-family="'Segoe UI', Roboto, sans-serif" font-size="8" font-weight="800" fill="#015C2F" text-anchor="middle" letter-spacing="3.5">TOURISM</text>
+  </g>
+</svg>

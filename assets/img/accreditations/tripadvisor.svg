@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 45" width="200" height="45">
+  <g fill="#00AA6C">
+    <!-- TripAdvisor Owls & Circles -->
+    <circle cx="22" cy="22" r="14" fill="#00AA6C"/>
+    <circle cx="17" cy="20" r="5" fill="#FFFFFF"/>
+    <circle cx="17" cy="20" r="2.5" fill="#000000"/>
+    <circle cx="27" cy="20" r="5" fill="#FFFFFF"/>
+    <circle cx="27" cy="20" r="2.5" fill="#000000"/>
+    <polygon points="22,23 20,27 24,27" fill="#E05B26"/>
+    <!-- Wordmark -->
+    <text x="45" y="27" font-family="'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="20" font-weight="800" fill="#004f32">Tripadvisor</text>
+  </g>
+</svg>

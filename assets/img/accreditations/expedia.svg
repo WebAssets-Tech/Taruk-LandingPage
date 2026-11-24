@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 190 45" width="190" height="45">
+  <!-- Expedia Logo -->
+  <g fill="#00355F">
+    <circle cx="18" cy="22" r="14" fill="#FFCC00"/>
+    <path d="M12 25 L24 16 L22 25 L16 23 Z" fill="#00355F"/>
+    <text x="40" y="29" font-family="'Segoe UI', Roboto, sans-serif" font-size="23" font-weight="800" fill="#00355F">Expedia</text>
+  </g>
+</svg>

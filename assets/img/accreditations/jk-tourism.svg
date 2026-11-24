@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 65" width="150" height="65">
+  <!-- J&K Tourism Logo -->
+  <g transform="translate(15, 0)">
+    <!-- Navy Shield / Rounded Square Container -->
+    <rect x="42" y="4" width="36" height="36" rx="6" fill="#1E2756"/>
+    
+    <!-- White Mountain Silhouette -->
+    <path d="M 45,32 L 53,16 L 61,24 L 66,20 L 75,32 Z" fill="#FFFFFF"/>
+    
+    <!-- Traditional Kashmiri Shikara Boat on Dal Lake Silhouette -->
+    <!-- Curved Hull -->
+    <path d="M 49,34 C 52,37.5 68,37.5 71,34 L 70,33 C 67,35.5 53,35.5 50,33 Z" fill="#FFFFFF"/>
+    <!-- Shikara Canopy Roof -->
+    <rect x="54" y="27" width="12" height="2" rx="0.5" fill="#FFFFFF"/>
+    <!-- Four Canopy Pillars -->
+    <rect x="55" y="29" width="1" height="5" fill="#FFFFFF"/>
+    <rect x="58" y="29" width="1" height="5" fill="#FFFFFF"/>
+    <rect x="61" y="29" width="1" height="5" fill="#FFFFFF"/>
+    <rect x="64" y="29" width="1" height="5" fill="#FFFFFF"/>
+    <!-- Subtle Water Wave Reflection -->
+    <line x1="51" y1="38.5" x2="69" y2="38.5" stroke="#FFFFFF" stroke-width="0.8" stroke-linecap="round" opacity="0.8"/>
+
+    <!-- Text: J&K TOURISM -->
+    <text x="60" y="55" font-family="'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="8.8" font-weight="900" fill="#1E2756" text-anchor="middle" letter-spacing="1.2">J&amp;K TOURISM</text>
+  </g>
+</svg>
