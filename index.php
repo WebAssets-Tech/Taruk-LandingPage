@@ -521,9 +521,10 @@ if (empty($about_img)) {
     <?php get_template_part('section-itinerary-inclusions'); ?>
 
     <!-- =====================================================================
-         8. STAYS & FLEET TANGIBLE QUALITY PROOF (PHASE 3)
+         8. STAYS & FLEET TANGIBLE QUALITY PROOF (PHASE 3) - REAL ON-GROUND PROOF
+         (Temporarily commented out - display hidden)
          ===================================================================== -->
-    <?php get_template_part('section-quality-proof'); ?>
+    <?php /* get_template_part('section-quality-proof'); */ ?>
 
     <!-- =====================================================================
          9. THE NATIVE SRINAGAR ADVANTAGE (SERVICES CPT BENTO)
