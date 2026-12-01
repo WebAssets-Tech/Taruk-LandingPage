@@ -296,10 +296,10 @@ if (empty($about_img)) {
             <div style="text-align: center; max-width: 780px; margin: 0 auto 35px auto;">
                 <span class="kht-tag-pill gold">
                     <i class="fa-solid fa-sparkles"></i>
-                    <?php echo esc_html(get_theme_mod('packages_badge', 'The Signature Collection')); ?>
+                    <?php echo esc_html(get_theme_mod('packages_badge', 'The Paradise Collection')); ?>
                 </span>
                 <h2 class="kht-section-heading">
-                    <?php echo wp_kses_post(get_theme_mod('packages_heading', 'Handcrafted <span class="gradient-teal">Kashmir Tour Packages</span>')); ?>
+                    <?php echo wp_kses_post(get_theme_mod('packages_heading', 'Janat e Kashmir <span class="gradient-teal">Tour Packages</span>')); ?>
                 </h2>
                 <p class="kht-section-lead">
                     <?php echo esc_html(get_theme_mod('packages_lead', 'Transparent daily schedules, luxury alpine stays, private heated vehicles, and zero middleman markups curated by native hosts.')); ?>

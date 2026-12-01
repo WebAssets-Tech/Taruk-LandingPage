@@ -141,8 +141,8 @@ function webassets_homepage_customize_register($wp_customize) {
         'priority' => 34,
     ]);
 
-    $add_field('packages_badge', 'Section Pill Badge', 'webassets_packages_section', 'The Signature Collection');
-    $add_field('packages_heading', 'Section Heading', 'webassets_packages_section', 'Handcrafted <span class="gradient-teal">Kashmir Tour Packages</span>', 'text', 'wp_kses_post');
+    $add_field('packages_badge', 'Section Pill Badge', 'webassets_packages_section', 'The Paradise Collection');
+    $add_field('packages_heading', 'Section Heading', 'webassets_packages_section', 'Janat e Kashmir <span class="gradient-teal">Tour Packages</span>', 'text', 'wp_kses_post');
     $add_field(
         'packages_lead',
         'Section Subtitle',
