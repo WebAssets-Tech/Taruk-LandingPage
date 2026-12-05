@@ -120,7 +120,38 @@ function webassets_handle_enquiry_submission() {
 
     @wp_mail($admin_email, $subject, $html_body, $headers);
 
-    // 7. Resolve Redirect URL (WhatsApp direct routing or Thank You Page)
+    // 7. Resolve Package Value & Dispatch Deduplicated Server-Side Meta CAPI Lead
+    $inquiry_id    = (!is_wp_error($post_id) && $post_id > 0) ? intval($post_id) : 0;
+    $lead_event_id = 'lead_taruk_' . ($inquiry_id > 0 ? $inquiry_id : uniqid());
+    $pkg_meta      = function_exists('webassets_extract_package_meta')
+        ? webassets_extract_package_meta($package)
+        : ['id' => 0, 'title' => ($package ?: $form_source), 'price' => 12500.0];
+
+    $lead_content_name = !empty($package) ? $package : $pkg_meta['title'];
+    $lead_content_ids  = !empty($pkg_meta['id']) ? ['pkg_' . $pkg_meta['id']] : [];
+    $lead_value        = floatval($pkg_meta['price'] ?? 12500.0);
+
+    if (function_exists('webassets_send_meta_capi_event')) {
+        $capi_custom = [
+            'value'            => $lead_value,
+            'currency'         => 'INR',
+            'content_name'     => $lead_content_name,
+            'content_category' => 'Kashmir Tour Packages',
+            'content_type'     => 'product',
+            'form_source'      => $form_source,
+        ];
+        if (!empty($lead_content_ids)) {
+            $capi_custom['content_ids'] = $lead_content_ids;
+        }
+        $referer_url = wp_get_referer() ?: home_url('/');
+        webassets_send_meta_capi_event('Lead', $lead_event_id, $capi_custom, [
+            'name'  => $name,
+            'email' => $email,
+            'phone' => $phone,
+        ], $referer_url);
+    }
+
+    // 8. Resolve Redirect URL (WhatsApp direct routing or Thank You Page)
     if (strpos($form_source, 'WhatsApp') !== false || !empty($_POST['whatsapp_direct'])) {
         $contact_phone = get_theme_mod('contact_phone', '+91 88997 79926');
         $wa_number     = function_exists('webassets_get_phone_digits') ? webassets_get_phone_digits($contact_phone) : preg_replace('/[^0-9]/', '', $contact_phone);
@@ -153,13 +184,20 @@ function webassets_handle_enquiry_submission() {
             $ty_page      = get_page_by_path('thank-you');
             $redirect_url = $ty_page ? get_permalink($ty_page->ID) : home_url('/thank-you/');
         }
+        $redirect_url = add_query_arg('taruk_eid', $lead_event_id, $redirect_url);
         $success_msg  = __('Thank you! Your enquiry has been received. Redirecting...', 'webassets');
     }
 
     wp_send_json_success([
         'message'      => $success_msg,
         'redirect_url' => esc_url_raw($redirect_url),
-        'inquiry_id'   => is_wp_error($post_id) ? 0 : $post_id,
+        'inquiry_id'   => $inquiry_id,
+        'event_id'     => $lead_event_id,
+        'value'        => $lead_value,
+        'currency'     => 'INR',
+        'content_name' => $lead_content_name,
+        'content_ids'  => $lead_content_ids,
+        'form_source'  => $form_source,
     ]);
 }
 add_action('wp_ajax_webassets_enquiry', 'webassets_handle_enquiry_submission');

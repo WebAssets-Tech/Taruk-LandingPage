@@ -107,8 +107,14 @@ function webassets_enqueue_assets() {
     wp_enqueue_script('webassets-plugins', $theme_uri . '/assets/js/plugins.js', ['jquery'], $ver, true);
     wp_enqueue_script('webassets-custom', $theme_uri . '/assets/js/custom.js', ['jquery', 'webassets-bootstrap-js', 'webassets-swiper-js'], $ver, true);
 
+    // Meta Pixel & Conversions API Travel Funnel Tracker (Compatible with PixelYourSite)
+    wp_enqueue_script('webassets-meta-tracking', $theme_uri . '/assets/js/meta-tracking.js', ['jquery'], $ver, true);
+    if (function_exists('webassets_get_localized_meta_tracking_data')) {
+        wp_localize_script('webassets-meta-tracking', 'tarukMetaTracking', webassets_get_localized_meta_tracking_data());
+    }
+
     // Native AJAX Enquiry Forms & GA4 Conversion Tracking
-    wp_enqueue_script('webassets-enquiry-forms', $theme_uri . '/assets/js/enquiry-forms.js', ['jquery'], $ver, true);
+    wp_enqueue_script('webassets-enquiry-forms', $theme_uri . '/assets/js/enquiry-forms.js', ['jquery', 'webassets-meta-tracking'], $ver, true);
     wp_localize_script('webassets-enquiry-forms', 'webassetsEnquiry', [
         'ajaxUrl' => admin_url('admin-ajax.php'),
         'nonce'   => wp_create_nonce('webassets_enquiry_nonce'),
@@ -350,6 +356,7 @@ $webassets_inc_files = [
     '/inc/testimonial-functions.php',
     '/inc/faq-functions.php',
     '/inc/inquiry-functions.php',
+    '/inc/meta-pixel-tracking.php',
     '/inc/smtp-config.php',
     '/inc/form-handler.php',
     '/inc/homepage-customizer.php',

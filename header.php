@@ -29,9 +29,10 @@
     <?php endif; ?>
 
     <?php
-    // Optional Meta Pixel from Customizer
-    $pixel_id = trim(get_theme_mod('meta_pixel_id', ''));
-    if (!empty($pixel_id)) : ?>
+    // Optional Meta Pixel Fallback from Customizer (Skipped automatically when PixelYourSite is active)
+    $pys_active = function_exists('webassets_is_pys_facebook_active') && webassets_is_pys_facebook_active();
+    $pixel_id   = trim(get_theme_mod('meta_pixel_id', ''));
+    if (!$pys_active && !empty($pixel_id)) : ?>
         <script>
             !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
             n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
@@ -41,6 +42,7 @@
             fbq('init', '<?php echo esc_js($pixel_id); ?>');
             fbq('track', 'PageView');
         </script>
+        <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=<?php echo esc_attr($pixel_id); ?>&ev=PageView&noscript=1" alt="" /></noscript>
     <?php endif; ?>
 
     <?php wp_head(); ?>

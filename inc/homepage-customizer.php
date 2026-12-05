@@ -432,7 +432,8 @@ function webassets_homepage_customize_register($wp_customize) {
     $add_field('gtag_id', 'Google Ads / GA4 Tag ID', 'webassets_tracking_section', 'AW-18251181943');
     $add_field('gtag_conversion_id', 'Thank You Conversion Send-To ID', 'webassets_tracking_section', 'AW-17740647265/Whg-CPLSvZIcEOGWs4tC');
     $add_field('gtm_id', 'Google Tag Manager ID (optional)', 'webassets_tracking_section', '');
-    $add_field('meta_pixel_id', 'Meta Pixel ID (optional)', 'webassets_tracking_section', '');
+    $add_field('meta_pixel_id', 'Meta Pixel ID (Fallback if PixelYourSite inactive)', 'webassets_tracking_section', '');
+    $add_field('meta_capi_token', 'Meta Conversions API Token (Optional fallback)', 'webassets_tracking_section', '');
     $add_field('recaptcha_site_key', 'Google ReCAPTCHA Site Key (optional)', 'webassets_tracking_section', '');
 
     /* ---------------------------------------------------------------------

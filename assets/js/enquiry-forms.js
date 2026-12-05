@@ -87,8 +87,17 @@
                         trackGA4Event('quote_form_submit', {
                             event_category: 'lead',
                             form_source: $form.find('input[name="form_source"]').val() || 'Website Form',
-                            selected_package: $form.find('input[name="selected_package"]').val() || 'General'
+                            selected_package: $form.find('input[name="selected_package"], select[name="selected_package"]').val() || 'General'
                         });
+
+                        // Fire Meta Pixel Lead with Advanced Matching & Deduplicated EventID
+                        if (window.TarukMetaTracker && typeof window.TarukMetaTracker.trackLead === 'function') {
+                            window.TarukMetaTracker.trackLead(res.data || {}, {
+                                name: $form.find('[name="traveller_name"]').val() || '',
+                                phone: $form.find('[name="traveller_phone"]').val() || '',
+                                email: $form.find('[name="traveller_email"]').val() || ''
+                            });
+                        }
 
                         $feedback
                             .addClass('is-success')
@@ -96,7 +105,10 @@
                             .show();
 
                         if (res.data && res.data.redirect_url) {
-                            window.location.href = res.data.redirect_url;
+                            // Brief 250ms delay ensures browser Meta Pixel beacon completes before navigating
+                            setTimeout(function () {
+                                window.location.href = res.data.redirect_url;
+                            }, 250);
                         } else {
                             $form[0].reset();
                             $btn.prop('disabled', false).text(originalBtnText);

@@ -392,8 +392,13 @@ if (empty($about_img)) {
 
                         $pkg_wa_text = 'Hi ' . $brand_name . '! I am interested in booking "' . $pkg_title . '" (₹' . $pkg_price . '). Please share the day-by-day itinerary and best rates.';
                         $pkg_wa_url = 'https://wa.me/' . $phone_number . '?text=' . rawurlencode($pkg_wa_text);
+                        $pkg_numeric_price = preg_replace('/[^0-9.]/', '', (string) $pkg_price);
                         ?>
-                        <div class="kht-master-card" data-persona="<?php echo esc_attr($pkg_slugs_str); ?>">
+                        <div class="kht-master-card"
+                            data-persona="<?php echo esc_attr($pkg_slugs_str); ?>"
+                            data-package-id="pkg_<?php echo (int) $pkg_id; ?>"
+                            data-package-title="<?php echo esc_attr($pkg_title); ?>"
+                            data-package-price="<?php echo esc_attr($pkg_numeric_price ?: '12500'); ?>">
                             <div class="kht-master-card-media">
                                 <a href="<?php the_permalink(); ?>" aria-label="<?php the_title_attribute(); ?>">
                                     <?php if (has_post_thumbnail()):
@@ -490,7 +495,10 @@ if (empty($about_img)) {
                                         <i class="fa-brands fa-whatsapp"></i> WhatsApp
                                     </a>
                                     <button type="button" class="kht-card-btn-quote"
-                                        data-package-title="<?php the_title_attribute(); ?>" data-toggle="modal"
+                                        data-package-id="pkg_<?php echo (int) $pkg_id; ?>"
+                                        data-package-title="<?php the_title_attribute(); ?>"
+                                        data-package-price="<?php echo esc_attr($pkg_numeric_price ?: '12500'); ?>"
+                                        data-toggle="modal"
                                         data-target="#popup" data-bs-toggle="modal" data-bs-target="#popup">
                                         <i class="fa-solid fa-file-invoice"></i> <?php esc_html_e('Get Quote', 'webassets'); ?>
                                     </button>
