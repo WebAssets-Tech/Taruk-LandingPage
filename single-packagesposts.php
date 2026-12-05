@@ -289,8 +289,8 @@ if (have_posts()) :
                                     <?php if (!empty($r_price)) : ?>
                                         <div class="kht-card-price-val mb-3">₹<?php echo esc_html($r_price); ?> <sub>P/P</sub></div>
                                     <?php endif; ?>
-                                    <a href="<?php the_permalink(); ?>" class="kht-card-btn-call" style="display:inline-flex;justify-content:center;width:100%;">
-                                        <?php esc_html_e('View Itinerary →', 'webassets'); ?>
+                                    <a href="<?php the_permalink(); ?>" class="kht-card-btn-itinerary">
+                                        <?php esc_html_e('View Itinerary', 'webassets'); ?> <i class="fa-solid fa-arrow-right"></i>
                                     </a>
                                 </div>
                             </div>

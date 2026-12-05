@@ -1426,6 +1426,33 @@ p {
     box-shadow: var(--kht-shadow-accent) !important;
 }
 
+.kht-card-btn-itinerary {
+    width: 100% !important;
+    height: 42px !important;
+    padding: 0 16px !important;
+    margin-top: auto !important;
+    border-radius: 10px !important;
+    background: var(--kht-primary-tint) !important;
+    border: 1px solid var(--kht-border-medium) !important;
+    color: var(--kht-primary) !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    text-decoration: none !important;
+    white-space: nowrap !important;
+    transition: var(--kht-transition) !important;
+}
+
+.kht-card-btn-itinerary:hover {
+    background: var(--kht-primary) !important;
+    border-color: var(--kht-primary) !important;
+    color: #FFFFFF !important;
+    transform: translateY(-2px) !important;
+}
+
 /* ── 5B. CONSOLIDATED EXPERIENCE & INCLUSIONS MASTER HUB ── */
 .kht-experience-hub-section {
     background: #FFFFFF !important;
