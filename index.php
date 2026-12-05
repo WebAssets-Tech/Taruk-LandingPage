@@ -460,7 +460,13 @@ if (empty($about_img)) {
                                 </div>
 
                                 <div class="kht-card-description">
-                                    <?php the_content(); ?>
+                                    <?php
+                                    if (has_excerpt()) {
+                                        echo wp_kses_post(get_the_excerpt());
+                                    } else {
+                                        the_content();
+                                    }
+                                    ?>
                                 </div>
 
                                 <div class="kht-card-perks-matrix">

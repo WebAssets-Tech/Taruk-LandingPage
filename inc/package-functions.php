@@ -90,6 +90,8 @@ function webassets_render_package_meta_box($post) {
     $offer_price = get_post_meta($post->ID, 'offer_price', true);
     $off         = get_post_meta($post->ID, 'off', true);
     $superb      = get_post_meta($post->ID, 'superb', true);
+    $inclusions  = get_post_meta($post->ID, 'inclusions', true);
+    $exclusions  = get_post_meta($post->ID, 'exclusions', true);
 
     $categories = get_terms([
         'taxonomy'   => 'category',
@@ -172,6 +174,20 @@ function webassets_render_package_meta_box($post) {
                 <input type="text" id="pkg_superb" name="superb" value="<?php echo esc_attr($superb); ?>" class="regular-text" placeholder="e.g. 4.9/5 Rating (Verified)">
             </td>
         </tr>
+        <tr>
+            <th><label for="pkg_inclusions"><?php esc_html_e("What's Included (One per line)", 'webassets'); ?></label></th>
+            <td>
+                <textarea id="pkg_inclusions" name="inclusions" rows="6" class="large-text" placeholder="Accommodation in Hotels/Houseboat as per itinerary&#10;Daily Breakfast & Dinner (MAP Meal Plan)&#10;Private vehicle for all transfers & sightseeing"><?php echo esc_textarea($inclusions); ?></textarea>
+                <p class="description"><?php esc_html_e('Enter one inclusion per line. Shown on the single package page.', 'webassets'); ?></p>
+            </td>
+        </tr>
+        <tr>
+            <th><label for="pkg_exclusions"><?php esc_html_e("What's Excluded (One per line)", 'webassets'); ?></label></th>
+            <td>
+                <textarea id="pkg_exclusions" name="exclusions" rows="6" class="large-text" placeholder="Airfare / Train Tickets&#10;Lunch and personal expenses&#10;Gondola Ride Tickets (Gulmarg)"><?php echo esc_textarea($exclusions); ?></textarea>
+                <p class="description"><?php esc_html_e('Enter one exclusion per line. Shown on the single package page.', 'webassets'); ?></p>
+            </td>
+        </tr>
     </table>
     <?php
 }
@@ -191,6 +207,12 @@ function webassets_save_package_meta($post_id) {
     foreach ($fields as $key) {
         if (isset($_POST[$key])) {
             update_post_meta($post_id, $key, sanitize_text_field(wp_unslash($_POST[$key])));
+        }
+    }
+
+    foreach (['inclusions', 'exclusions'] as $textarea_key) {
+        if (isset($_POST[$textarea_key])) {
+            update_post_meta($post_id, $textarea_key, sanitize_textarea_field(wp_unslash($_POST[$textarea_key])));
         }
     }
 

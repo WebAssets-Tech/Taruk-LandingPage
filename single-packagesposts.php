@@ -102,28 +102,42 @@ if (have_posts()) :
                         </section>
 
                         <!-- Transparent Inclusions & Exclusions -->
+                        <?php
+                        $raw_inc = trim((string) get_post_meta($pkg_id, 'inclusions', true));
+                        $raw_exc = trim((string) get_post_meta($pkg_id, 'exclusions', true));
+                        $pkg_inclusions = !empty($raw_inc) ? array_filter(array_map('trim', preg_split('/\r\n|\r|\n/', $raw_inc))) : [
+                            __('Srinagar Airport pick-up & drop-off in private sanitized vehicle', 'webassets'),
+                            __('Handpicked, verified hotel & Dal Lake houseboat accommodation', 'webassets'),
+                            __('Daily Breakfast & Dinner (MAP Meal Plan)', 'webassets'),
+                            __('Complimentary 1-Hour Shikara ride on Dal Lake', 'webassets'),
+                            __('All toll taxes, parking fees, fuel & driver allowances', 'webassets'),
+                            __('24/7 Srinagar on-ground support & Gondola guidance', 'webassets'),
+                        ];
+                        $pkg_exclusions = !empty($raw_exc) ? array_filter(array_map('trim', preg_split('/\r\n|\r|\n/', $raw_exc))) : [
+                            __('Airfare / train tickets to and from Srinagar', 'webassets'),
+                            __('Gulmarg Gondola Phase 1 & Phase 2 cable car tickets', 'webassets'),
+                            __('Local union cab charges inside Pahalgam (Aru/Betaab/Chandanwari)', 'webassets'),
+                            __('Pony rides, snow sledging, skiing gear & personal expenses', 'webassets'),
+                            __('Travel insurance or costs due to weather/road closures', 'webassets'),
+                        ];
+                        ?>
                         <section class="kht-pkg-section-box">
                             <h2><i class="fa-solid fa-list-check"></i> <?php esc_html_e('Transparent Inclusions & Exclusions', 'webassets'); ?></h2>
                             <div class="kht-inc-exc-grid">
                                 <div class="kht-inc-box">
                                     <h3><i class="fa-solid fa-circle-check"></i> <?php esc_html_e("What's Included", 'webassets'); ?></h3>
                                     <ul>
-                                        <li><?php esc_html_e('Srinagar Airport pick-up & drop-off in private sanitized vehicle', 'webassets'); ?></li>
-                                        <li><?php esc_html_e('Handpicked, verified hotel & Dal Lake houseboat accommodation', 'webassets'); ?></li>
-                                        <li><?php esc_html_e('Daily Breakfast & Dinner (MAP Meal Plan)', 'webassets'); ?></li>
-                                        <li><?php esc_html_e('Complimentary Shikara ride on Dal Lake', 'webassets'); ?></li>
-                                        <li><?php esc_html_e('All toll taxes, parking fees, fuel & driver allowances', 'webassets'); ?></li>
-                                        <li><?php esc_html_e('24/7 Srinagar on-ground support & Gondola guidance', 'webassets'); ?></li>
+                                        <?php foreach ($pkg_inclusions as $inc_item) : ?>
+                                            <li><?php echo esc_html($inc_item); ?></li>
+                                        <?php endforeach; ?>
                                     </ul>
                                 </div>
                                 <div class="kht-exc-box">
                                     <h3><i class="fa-solid fa-circle-xmark"></i> <?php esc_html_e("What's Excluded", 'webassets'); ?></h3>
                                     <ul>
-                                        <li><?php esc_html_e('Airfare / train tickets to and from Srinagar', 'webassets'); ?></li>
-                                        <li><?php esc_html_e('Gulmarg Gondola Phase 1 & Phase 2 cable car tickets', 'webassets'); ?></li>
-                                        <li><?php esc_html_e('Local union cab charges inside Pahalgam (Aru/Betaab/Chandanwari)', 'webassets'); ?></li>
-                                        <li><?php esc_html_e('Pony rides, snow sledging, skiing gear & personal expenses', 'webassets'); ?></li>
-                                        <li><?php esc_html_e('Travel insurance or costs due to weather/road closures', 'webassets'); ?></li>
+                                        <?php foreach ($pkg_exclusions as $exc_item) : ?>
+                                            <li><?php echo esc_html($exc_item); ?></li>
+                                        <?php endforeach; ?>
                                     </ul>
                                 </div>
                             </div>
